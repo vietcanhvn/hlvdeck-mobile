@@ -14,7 +14,7 @@ export async function fetchBoards(
     context: 'fetchBoards',
   });
   if (result.notModified || result.data === null) return null;
-  return result.data.map(normalizeBoard);
+  return result.data.filter((raw: { deletedAt?: number }) => !raw.deletedAt).map(normalizeBoard);
 }
 
 export async function fetchStacks(
